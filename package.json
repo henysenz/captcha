@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/henysenz/captcha/issues"
   },
-  "homepage": "https://github.com/henysenz/captcha#readme"
+  "homepage": "https://github.com/henysenz/captcha#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
 }
