@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Aplicación con Captcha</title>
+    
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+
+    <h2>Formulario de Ingreso</h2>
+
+    <form id="miFormulario">
+        <div class="g-recaptcha" data-sitekey="6Ldo5-wsAAAAAMccTd6bXZLLaZZIJYQbWA3nEpHS"></div>
+        
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+    <script>
+        const formulario = document.getElementById('miFormulario');
+    
+        formulario.addEventListener('submit', async (e) => {
+            e.preventDefault(); // Evita que la página se recargue sola
+    
+            // 1. Agarramos el token que generó Google cuando el usuario tocó el casillero
+            const token = grecaptcha.getResponse();
+    
+            if (!token) {
+                alert('Por favor, completa el captcha primero.');
+                return;
+            }
+    
+            // 2. Le mandamos ese token a nuestro servidor (por ahora en tu PC)
+            try {
+                const respuesta = await fetch('http://localhost:3000/verificar', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: token })
+                });
+    
+                const data = await respuesta.json();
+    
+                if (data.success) {
+                    alert('¡Perfecto! El servidor confirmó que no sos un robot.');
+                } else {
+                    alert('Error en la validación del captcha.');
+                }
+            } catch (error) {
+                console.error('Error al conectar con el servidor:', error);
+                alert('No se pudo conectar con el servidor.');
+            }
+        });
+    </script>
+</body>
+</html>

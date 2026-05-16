@@ -1,0 +1,13 @@
+pantalla blanca 
+un quarto se vuelve amarillo y se extiende hacia abajo + logo mp centrado
+
+imagen de inicisio de sesion
+apretar boton -> sube blancura
+pantalla de login con blancura y barra, boton de continuar GRIS
+SALE LA BLANCURA, boton de continuar azul
+pones tus login, click y se pasa pantalla raramente
+pagina loading, 3seg y aparece captcha
+PASAS CAPTCHA, PANTALLA LOADING, 2SEGUNDOS
+PANTALLA PREPARANDO KYC, SIN NADA SOLO BLANCO
+EMPIEZA KYC CON ACOTES
+
