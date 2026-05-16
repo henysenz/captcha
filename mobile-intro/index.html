@@ -33,7 +33,7 @@
     
             // 2. Le mandamos ese token a nuestro servidor (por ahora en tu PC)
             try {
-                const respuesta = await fetch('http://localhost:3000/verificar', {
+                const respuesta = await fetch('https://captcha-60bd.onrender.com/verificar', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ token: token })
